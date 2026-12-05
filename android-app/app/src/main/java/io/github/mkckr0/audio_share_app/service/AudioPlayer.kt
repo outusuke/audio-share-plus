@@ -231,6 +231,9 @@ class AudioPlayer(val context: Context) : SimpleBasePlayer(Looper.getMainLooper(
         private var lastFormat: Client.AudioFormat? = null
         private var appliedSettings: AudioSettings? = null
 
+        @Volatile
+        private var pcmSource: PcmConverter.Source? = null
+
         override suspend fun log(message: String) {
 //            Log.d(tag, "logMessage: $message")
             AudioPlayer.message = message
@@ -241,21 +244,34 @@ class AudioPlayer(val context: Context) : SimpleBasePlayer(Looper.getMainLooper(
                 Client.AudioFormat.Encoding.ENCODING_PCM_FLOAT -> AudioFormat.ENCODING_PCM_FLOAT
                 Client.AudioFormat.Encoding.ENCODING_PCM_8BIT -> AudioFormat.ENCODING_PCM_8BIT
                 Client.AudioFormat.Encoding.ENCODING_PCM_16BIT -> AudioFormat.ENCODING_PCM_16BIT
+                // int24/int32 tracks need API 31, older devices get converted float
                 Client.AudioFormat.Encoding.ENCODING_PCM_24BIT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     AudioFormat.ENCODING_PCM_24BIT_PACKED
                 } else {
-                    AudioFormat.ENCODING_INVALID
+                    AudioFormat.ENCODING_PCM_FLOAT
                 }
 
                 Client.AudioFormat.Encoding.ENCODING_PCM_32BIT -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                     AudioFormat.ENCODING_PCM_32BIT
                 } else {
-                    AudioFormat.ENCODING_INVALID
+                    AudioFormat.ENCODING_PCM_FLOAT
                 }
 
                 else -> {
                     AudioFormat.ENCODING_INVALID
                 }
+            }
+
+            pcmSource = if (format.compression == Client.AudioFormat.Compression.COMPRESSION_NONE &&
+                encoding == AudioFormat.ENCODING_PCM_FLOAT
+            ) {
+                when (format.encoding) {
+                    Client.AudioFormat.Encoding.ENCODING_PCM_24BIT -> PcmConverter.Source.INT24
+                    Client.AudioFormat.Encoding.ENCODING_PCM_32BIT -> PcmConverter.Source.INT32
+                    else -> null
+                }
+            } else {
+                null
             }
 
             val channelMask = when (format.channels) {
@@ -277,6 +293,10 @@ class AudioPlayer(val context: Context) : SimpleBasePlayer(Looper.getMainLooper(
 
             lastFormat = format
             releaseAudio()
+            if (encoding == AudioFormat.ENCODING_INVALID) {
+                onError("Unsupported audio encoding ${format.encoding}, please update the app", null)
+                return
+            }
             var opusDecoder: OpusDecoder? = null
             try {
                 when (format.compression) {
@@ -442,7 +462,8 @@ class AudioPlayer(val context: Context) : SimpleBasePlayer(Looper.getMainLooper(
                 _audioTrack?.play()
                 startIdleWatchdog()
             }
-            _pipeline?.submit(audioData)
+            val source = pcmSource
+            _pipeline?.submit(if (source != null) PcmConverter.toFloat(audioData, source) else audioData)
         }
 
         override suspend fun onError(message: String?, cause: Throwable?) {
