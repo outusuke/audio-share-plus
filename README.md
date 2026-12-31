@@ -7,7 +7,6 @@ A fork of [Audio Share](https://github.com/mkckr0/audio-share) by [mkckr0](https
 </p>
 
 [![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/outusuke/audio-share-plus?logo=github)](https://github.com/outusuke/audio-share-plus/releases/latest)
-[![F-Droid](https://img.shields.io/f-droid/v/io.github.mkckr0.audio_share_app?logo=F-Droid)](https://f-droid.org/packages/io.github.mkckr0.audio_share_app)
 [![GitHub license](https://img.shields.io/github/license/outusuke/audio-share-plus)](https://img.shields.io/github/license/outusuke/audio-share-plus)
 [![GitHub Release Date](https://img.shields.io/github/release-date/outusuke/audio-share-plus)](https://img.shields.io/github/release-date/outusuke/audio-share-plus)
 [![GitHub last commit](https://img.shields.io/github/last-commit/outusuke/audio-share-plus)](https://img.shields.io/github/last-commit/outusuke/audio-share-plus)
@@ -20,20 +19,13 @@ A fork of [Audio Share](https://github.com/mkckr0/audio-share) by [mkckr0](https
 [![GitHub top language](https://img.shields.io/github/languages/top/outusuke/audio-share-plus)](https://img.shields.io/github/languages/top/outusuke/audio-share-plus)
 [![GitHub repo size](https://img.shields.io/github/repo-size/outusuke/audio-share-plus)](https://img.shields.io/github/repo-size/outusuke/audio-share-plus)
 [![GitHub all releases](https://img.shields.io/github/downloads/outusuke/audio-share-plus/total?logo=github)](https://img.shields.io/github/downloads/outusuke/audio-share-plus/total)
-[![Download Audio Share](https://img.shields.io/sourceforge/dt/audio-share.svg?logo=sourceforge)](https://sourceforge.net/projects/audio-share/files)
 [![GitHub issues](https://img.shields.io/github/issues/outusuke/audio-share-plus)](https://img.shields.io/github/issues/outusuke/audio-share-plus)
 [![GitHub closed issues](https://img.shields.io/github/issues-closed/outusuke/audio-share-plus)](https://img.shields.io/github/issues-closed/outusuke/audio-share-plus)
 [![GitHub pull requests](https://img.shields.io/github/issues-pr/outusuke/audio-share-plus)](https://img.shields.io/github/issues-pr/outusuke/audio-share-plus)
 [![GitHub closed pull requests](https://img.shields.io/github/issues-pr-closed/outusuke/audio-share-plus)](https://img.shields.io/github/issues-pr-closed/outusuke/audio-share-plus)
 [![Release](https://github.com/outusuke/audio-share-plus/actions/workflows/release.yml/badge.svg)](https://github.com/outusuke/audio-share-plus/actions/workflows/release.yml)
-[![GitHub number of milestones](https://img.shields.io/github/milestones/open/mkckr0/audio-share)](https://github.com/mkckr0/audio-share/milestones?state=open)
-[![GitHub milestone details](https://img.shields.io/github/milestones/progress-percent/mkckr0/audio-share/3)](https://github.com/mkckr0/audio-share/milestone/3)
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmkckr0%2Faudio-share.svg?type=shield)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmkckr0%2Faudio-share?ref=badge_shield)
 
-<a href="https://github.com/outusuke/audio-share-plus/releases/latest"><img src="https://raw.githubusercontent.com/Ehviewer-Overhauled/Art/master/get-it-on-github.svg" height="75"></a>
-<a href="https://f-droid.org/packages/io.github.mkckr0.audio_share_app"><img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png" height="75"></a>
-
-<a href="https://sourceforge.net/projects/audio-share/files"><img alt="Download Audio Share" src="https://a.fsdn.com/con/app/sf-download-button?button_size=2x" width=276 height=48></a>
+<a href="https://github.com/outusuke/audio-share-plus/releases/latest"><img alt="Download from GitHub releases" src="https://img.shields.io/badge/Download-GitHub_Releases-181717?style=for-the-badge&logo=github"></a>
 
 Audio Share can share Windows/Linux computer's audio to Android phone over network, so your phone becomes the speaker of computer. (You needn't buy a new speaker😄.)
 
@@ -287,9 +279,6 @@ This project is licensed under the [Apache-2.0 license](https://opensource.org/l
    See the License for the specific language governing permissions and
    limitations under the License.
 ```
-
-[![FOSSA Status](https://app.fossa.com/api/projects/git%2Bgithub.com%2Fmkckr0%2Faudio-share.svg?type=large)](https://app.fossa.com/projects/git%2Bgithub.com%2Fmkckr0%2Faudio-share?ref=badge_large)
-
 
 ## Used Third-party Libraries
 
